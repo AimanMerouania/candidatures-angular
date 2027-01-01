@@ -1,0 +1,36 @@
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+  <label>
+    Entreprise
+    <input formControlName="entreprise" [attr.aria-invalid]="erreur('entreprise')" />
+    @if (erreur('entreprise')) {
+      <small>Indiquez l'entreprise.</small>
+    }
+  </label>
+
+  <label>
+    Poste
+    <input formControlName="poste" [attr.aria-invalid]="erreur('poste')" />
+    @if (erreur('poste')) {
+      <small>Indiquez le poste.</small>
+    }
+  </label>
+
+  <label>
+    Date d'envoi
+    <input type="date" formControlName="date" [attr.aria-invalid]="erreur('date')" />
+    @if (erreur('date')) {
+      <small>Choisissez une date.</small>
+    }
+  </label>
+
+  <label>
+    Statut
+    <select formControlName="statut">
+      @for (s of statuts; track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+  </label>
+
+  <button type="submit">Ajouter la candidature</button>
+</form>
