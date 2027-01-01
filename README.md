@@ -1,5 +1,7 @@
 # Mes candidatures
 
+[![Tests](https://github.com/AimanMerouania/candidatures-angular/actions/workflows/tests.yml/badge.svg)](https://github.com/AimanMerouania/candidatures-angular/actions/workflows/tests.yml)
+
 Petite application Angular pour suivre ses candidatures : ajouter, filtrer par statut, changer le statut, supprimer.
 Les données restent dans le navigateur (`localStorage`), sans serveur ni compte.
 
