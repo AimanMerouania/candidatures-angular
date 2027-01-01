@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+:root { font-family: system-ui, sans-serif; color: #1d2430; background: #f5f7fa; }
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.6rem; }
+
+input, select, button {
+  font: inherit; min-height: 42px; padding: 6px 12px;
+  border: 1px solid #b7c0cd; border-radius: 8px; background: #fff; color: inherit;
+}
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #2458d3; outline-offset: 2px; }
+
+form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+label { display: grid; gap: 4px; font-weight: 600; align-content: start; }
+label input, label select { font-weight: 400; min-width: 0; }
+[aria-invalid='true'] { border-color: #b3261e; }
+small { color: #b3261e; font-weight: 400; }
+button[type='submit'] { grid-column: 1 / -1; background: #2458d3; border-color: #2458d3; color: #fff; font-weight: 600; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 12px; }
+nav button[aria-pressed='true'] { background: #1d2430; border-color: #1d2430; color: #fff; }
+
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px; background: #fff; border: 1px solid #dde2ea; border-radius: 10px; }
+li div { display: grid; flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+time { color: #5b6575; font-size: 0.85rem; }
+.supprimer { color: #b3261e; }
+.vide { justify-content: center; text-align: center; flex-direction: column; }

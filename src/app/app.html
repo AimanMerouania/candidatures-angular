@@ -1,1 +1,43 @@
-<h1>Mes candidatures</h1>
+<main>
+  <h1>Mes candidatures</h1>
+
+  <app-candidature-form />
+
+  <nav aria-label="Filtrer par statut">
+    @for (f of filtres; track f) {
+      <button type="button" [attr.aria-pressed]="filtre() === f" (click)="filtre.set(f)">
+        {{ f }} ({{ nombre(f) }})
+      </button>
+    }
+  </nav>
+
+  <ul>
+    @for (c of visibles(); track c.id) {
+      <li>
+        <div>
+          <strong>{{ c.entreprise }}</strong>
+          <span>{{ c.poste }}</span>
+          <time [attr.datetime]="c.date">Envoyée le {{ c.date.split('-').reverse().join('/') }}</time>
+        </div>
+        <select
+          [attr.aria-label]="'Statut chez ' + c.entreprise"
+          (change)="changer(c, $any($event.target).value)"
+        >
+          @for (s of statuts; track s) {
+            <option [value]="s" [selected]="s === c.statut">{{ s }}</option>
+          }
+        </select>
+        <button type="button" class="supprimer" (click)="supprimer(c)">Supprimer</button>
+      </li>
+    } @empty {
+      <li class="vide">
+        @if (store.candidatures().length === 0) {
+          <p>Aucune candidature pour le moment.</p>
+          <button type="button" (click)="chargerExemples()">Charger des exemples</button>
+        } @else {
+          <p>Aucune candidature avec le statut « {{ filtre() }} ».</p>
+        }
+      </li>
+    }
+  </ul>
+</main>
