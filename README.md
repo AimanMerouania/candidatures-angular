@@ -1,59 +1,29 @@
-# CandidaturesAngular
+# Mes candidatures
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Petite application Angular pour suivre ses candidatures : ajouter, filtrer par statut, changer le statut, supprimer.
+Les données restent dans le navigateur (`localStorage`), sans serveur ni compte.
 
-## Development server
+![Aperçu avec des données d'exemple](docs/apercu.png)
 
-To start a local development server, run:
+## Ce que le code montre
 
-```bash
-ng serve
-```
+- Angular 21, composants autonomes (standalone).
+- Signaux (`signal`, `computed`) pour l'état.
+- Formulaire réactif avec validation.
+- Un service unique pour les données : [`candidatures.store.ts`](src/app/candidatures.store.ts).
+- Tests avec Vitest, lancés par GitHub à chaque envoi.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Lancer le projet
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Il faut Node.js 22.12 ou plus récent.
 
 ```bash
-ng generate --help
+npm ci
+npm start                      # http://localhost:4200
+npm test -- --watch=false      # tests
+npm run build
 ```
 
-## Building
+## Limites
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les candidatures ne sont pas synchronisées entre appareils et disparaissent si l'on vide les données du navigateur.
